@@ -5,7 +5,7 @@ describe("Creacion Activos vía API", () => {
   it("Debe crear un activo y validar que aumentó el total", () => {
     const email = Cypress.env('userEmail');;
     const password = Cypress.env('userPassword');
-    const newName = "QA Activo " + Date.now();
+    const newName = "QA Activo " +  Date.now();
 
     apiLogin(email, password).then((token) => {
 
