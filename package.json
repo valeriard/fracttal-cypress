@@ -1,0 +1,22 @@
+{
+  "name": "fracttal-cypress",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@shelex/cypress-allure-plugin": "^2.41.2",
+    "allure-commandline": "^2.35.1",
+    "cypress": "^15.7.1",
+    "cypress-multi-reporters": "^2.0.5"
+  },
+  "dependencies": {
+    "crypto-js": "^4.2.0"
+  }
+}
