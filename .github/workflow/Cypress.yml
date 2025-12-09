@@ -1,20 +1,23 @@
-name: Cypress Tests
+name: Cypress Tests with Allure
 
 on:
   push:
     branches:
       - main
   pull_request:
-    branches:
-      - main
 
 jobs:
-  cypress-run:
-    runs-on: ubuntu-latest
+  cypress-tests:
+    runs-on: windows-latest   # o ubuntu-latest si quieres Linux
 
-    strategy:
-      matrix:
-        node-version: [18.x]  # puedes ajustar a tu versión de node
+    env:
+      USER_EMAIL: ${{ secrets.USER_EMAIL }}
+      USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
+      ID_COMPANY: ${{ secrets.ID_COMPANY }}
+      ID_SERVER: ${{ secrets.ID_SERVER }}
+      DESCRIPTION: "Prueba automatizada"
+      PLATFORM: "web"
+      NODE_OPTIONS: "--max-old-space-size=4096"
 
     steps:
       - name: Checkout repository
@@ -23,31 +26,16 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: 20
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Start application (if needed)
-        run: npm start &
-       
+      - name: Run Cypress tests with Allure
+        run: |
+          npx cypress run --env allure=true,userEmail=$USER_EMAIL,userPassword=$USER_PASSWORD,idCompany=$ID_COMPANY,idServer=$ID_SERVER,description=$DESCRIPTION,platform=$PLATFORM
 
-      - name: Wait for app to be ready
-        run: npx wait-on http://localhost:3000
-        # ajusta la URL según tu app
-
-      - name: Run Cypress tests
-        uses: cypress-io/github-action@v5
-        with:
-          browser: chrome
-          headless: true
-          record: false  
-
-      - name: Upload Cypress screenshots & videos (optional)
-        if: failure()
-        uses: actions/upload-artifact@v3
-        with:
-          name: cypress-artifacts
-          path: |
-            cypress/screenshots
-            cypress/videos
+      - name: Generate Allure report
+        run: |
+          npx allure generate --output="allure-report" "allure-results"
+          npx allure open "allure-report"
