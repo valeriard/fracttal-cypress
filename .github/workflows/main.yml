@@ -33,5 +33,4 @@ jobs:
 
       - name: Generate Allure report
         run: |
-          npx allure generate --output="allure-report" "allure-results"
-          npx allure open "allure-report"
+          npx allure generate --output="allure-report" "allure-results" --clean
